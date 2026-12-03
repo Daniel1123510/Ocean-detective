@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Detective | Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">🌊 Ocean <span>Detective</span></a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="events.html">Cleanups</a></li>
+        <li><a href="game.html">Sorting Game</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>Cleanup Sign-Up</h1>
+      <p>Fill in your details and see you at the beach!</p>
+    </div>
+  </header>
+
+  <section class="bg-foam">
+    <div class="container">
+      <div class="form-wrap">
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" placeholder="Alex Wang">
+            <p class="error-msg">Please enter your name (at least 2 characters)</p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="example@mail.com">
+            <p class="error-msg">Please enter a valid email address</p>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile number *</label>
+            <input type="tel" id="phone" placeholder="0912345678">
+            <p class="error-msg">Please enter a 10-digit Taiwan mobile number starting with 09</p>
+          </div>
+
+          <div class="form-group">
+            <label for="event">Choose an event *</label>
+            <select id="event">
+              <option value="">-- Please select --</option>
+            </select>
+            <p class="error-msg">Please choose an event</p>
+          </div>
+
+          <div class="form-group">
+            <label for="people">Number of people *</label>
+            <input type="number" id="people" min="1" max="5" value="1">
+            <p class="error-msg">Choose 1–5 people, and no more than the spots left</p>
+          </div>
+
+          <div class="form-group">
+            <label>Equipment to borrow</label>
+            <div class="checkbox-row">
+              <label><input type="checkbox" value="gloves"> Gloves</label>
+              <label><input type="checkbox" value="tongs"> Trash grabber</label>
+              <label><input type="checkbox" value="bag"> Mesh bag</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Anything you'd like to tell us?</label>
+            <textarea id="message" rows="3" placeholder="e.g. It's my first cleanup, I'm excited!"></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%">Submit</button>
+        </form>
+
+        <!-- Shown after a successful sign-up -->
+        <div class="success-box" id="success-box">
+          <div class="icon">🎉</div>
+          <h2>You're signed up!</h2>
+          <p id="success-text"></p>
+          <br>
+          <a href="events.html" class="btn btn-outline">Back to Events</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer>
+    <div class="container">
+      <div class="sdg">SDG 14 · Life Below Water</div>
+      <p>Ocean Detective | Web Programming Final Project</p>
+      <small>Contact us: oceandetective@example.com</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
