@@ -161,3 +161,93 @@ if (form) {
     document.getElementById("success-box").style.display = "block";
   });
 }
+
+
+// ===== Home: "How it works" demo =====
+const demo = document.getElementById("demo");
+if (demo) {
+  const steps = demo.querySelectorAll(".demo-step");
+  const panels = demo.querySelectorAll(".panel");
+  const urls = ["learn.html", "events.html", "register.html", "index.html#collected"];
+  let current = 0;
+  let timer = null;
+
+  function countUp(el, target, duration) {
+    const start = performance.now();
+    function step(now) {
+      const p = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(p * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function show(i) {
+    current = i;
+    steps.forEach((s, k) => s.classList.toggle("active", k === i));
+    panels.forEach((p, k) => {
+      p.classList.remove("active");
+      if (k === i) { void p.offsetWidth; p.classList.add("active"); } // restart the animations
+    });
+    document.getElementById("demo-url").textContent = "ocean-detective/" + urls[i];
+    if (i === 3) countUp(document.getElementById("demo-kg"), 1250, 1500);
+  }
+
+  function autoPlay() {
+    clearInterval(timer);
+    timer = setInterval(() => show((current + 1) % steps.length), 4000);
+  }
+
+  // Clicking a step jumps to it and pauses the auto-play
+  steps.forEach((s, k) => s.addEventListener("click", () => {
+    clearInterval(timer);
+    demo.classList.add("paused");
+    show(k);
+  }));
+
+  show(0);
+  autoPlay();
+}
+
+// ===== Home: trash collected section =====
+const trashTypes = [
+  { name: "Plastic bottles", kg: 380, color: "#0077b6" },
+  { name: "Styrofoam",       kg: 260, color: "#00b4d8" },
+  { name: "Fishing gear",    kg: 210, color: "#ff5a36" },
+  { name: "Plastic bags",    kg: 170, color: "#ffc93c" },
+  { name: "Bottle caps",     kg: 120, color: "#08b88b" },
+  { name: "Other",           kg: 110, color: "#9aa9b5" }
+];
+const donut = document.getElementById("donut");
+if (donut) {
+  // Build the donut chart with a conic-gradient
+  const total = trashTypes.reduce((sum, t) => sum + t.kg, 0);
+  let angle = 0;
+  const parts = trashTypes.map(t => {
+    const start = angle;
+    angle += (t.kg / total) * 360;
+    return `${t.color} ${start}deg ${angle}deg`;
+  });
+  donut.style.background = `conic-gradient(${parts.join(", ")})`;
+
+  document.getElementById("legend").innerHTML = trashTypes.map(t =>
+    `<li><i style="background:${t.color}"></i>${t.name}<b>${t.kg} kg</b></li>`
+  ).join("");
+
+  // Animate the goal bar and the big number when they scroll into view
+  const goalFill = document.querySelector(".goal-fill");
+  const goalNum = document.querySelector(".goal-top .big");
+  const goalObserver = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    goalFill.style.width = goalFill.dataset.width + "%";
+    const target = Number(goalNum.dataset.count);
+    const start = performance.now();
+    (function step(now) {
+      const p = Math.min((now - start) / 1600, 1);
+      goalNum.textContent = Math.floor(p * target).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    })(start);
+    goalObserver.disconnect();
+  }, { threshold: 0.4 });
+  goalObserver.observe(goalFill);
+}

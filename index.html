@@ -27,7 +27,7 @@
   <header class="hero">
     <div class="bubbles"><span></span><span></span><span></span><span></span><span></span></div>
     <div class="container">
-      <h1>Every piece of plastic ends up back in the ocean</h1>
+      <h1>Every piece of plastic ends up <span class="hl">back in the ocean</span></h1>
       <p>Learn about marine debris and help protect Taiwan's coastline, one beach cleanup at a time</p>
       <a href="events.html" class="btn">Join a Beach Cleanup</a>
     </div>
@@ -55,6 +55,67 @@
     <p class="note">* Sample numbers for demonstration</p>
   </div>
 
+  <!-- How it works (demo) -->
+  <section class="bg-foam">
+    <div class="container">
+      <h2 class="section-title">See How It Works</h2>
+      <p class="section-sub">Four steps from learning to cleaning. Click a step, or just watch.</p>
+      <div class="demo-wrap" id="demo">
+        <div class="demo-steps">
+          <button class="demo-step active" data-step="0"><span class="num">1</span><span><strong>Learn the problem</strong><small>See where ocean trash comes from</small></span><span class="timer"></span></button>
+          <button class="demo-step" data-step="1"><span class="num">2</span><span><strong>Find a cleanup</strong><small>Pick your region and an event</small></span><span class="timer"></span></button>
+          <button class="demo-step" data-step="2"><span class="num">3</span><span><strong>Sign up online</strong><small>Fill in a short form</small></span><span class="timer"></span></button>
+          <button class="demo-step" data-step="3"><span class="num">4</span><span><strong>Clean and count</strong><small>Every kilogram is added to our total</small></span><span class="timer"></span></button>
+        </div>
+        <div class="screen">
+          <div class="screen-bar"><span></span><span></span><span></span><span class="url" id="demo-url">ocean-detective/learn.html</span></div>
+          <div class="screen-body">
+            <div class="panel active">
+              <h4>What do cleanups find most?</h4>
+              <p class="hint">Charts and a flow diagram explain the problem in seconds.</p>
+              <div class="mini-bars">
+                <div class="mini-bar">Bottles<i style="--w:90%"></i></div>
+                <div class="mini-bar">Bottle caps<i style="--w:75%"></i></div>
+                <div class="mini-bar">Plastic bags<i style="--w:60%"></i></div>
+                <div class="mini-bar">Straws<i style="--w:45%"></i></div>
+              </div>
+              <a href="learn.html" class="btn try">Try it</a>
+            </div>
+            <div class="panel">
+              <h4>Beach Cleanups</h4>
+              <p class="hint">Choose a region to see events near you.</p>
+              <div class="mini-pills"><b>All</b><b>North</b><b>Central</b><b>South</b><b>East</b></div>
+              <div class="mini-cards">
+                <div class="mini-card dim"><div>Fulong Beach</div><p>North · 12 spots</p></div>
+                <div class="mini-card"><div>Kenting Nanwan</div><p>South · 9 spots</p></div>
+                <div class="mini-card dim"><div>Qixingtan</div><p>East · 18 spots</p></div>
+              </div>
+              <a href="events.html" class="btn try">Try it</a>
+            </div>
+            <div class="panel">
+              <h4>Cleanup Sign-Up</h4>
+              <p class="hint">The event is already chosen. Just add your details.</p>
+              <div class="mini-form">
+                <div class="mini-field">Name: <span>Alex Wang</span></div>
+                <div class="mini-field">Email: <span>alex@mail.com</span></div>
+                <div class="mini-field">Event: <span>Kenting Nanwan</span></div>
+                <p class="mini-ok">✔ You're signed up!</p>
+              </div>
+              <a href="register.html" class="btn try">Try it</a>
+            </div>
+            <div class="panel">
+              <h4>Clean the beach, grow the total</h4>
+              <p class="hint">After each cleanup, the trash we collect is added below.</p>
+              <div class="mini-count"><span class="n" id="demo-kg">0</span><span>kg collected so far</span></div>
+              <div class="mini-trash"><span>🧴</span><span>🥤</span><span>🛍️</span><span>🧢</span><span>🕸️</span></div>
+              <a href="#collected" class="btn try">See the numbers</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Features -->
   <section>
     <div class="container">
@@ -80,6 +141,46 @@
           <a href="game.html" class="btn btn-outline">Play Now</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Trash collected -->
+  <section class="collected" id="collected">
+    <div class="container">
+      <h2 class="section-title">How Much Trash Have We Collected?</h2>
+      <p class="section-sub">Every cleanup is weighed and added to our yearly total</p>
+
+      <div class="goal-card">
+        <div class="goal-top">
+          <div><span class="big" data-count="1250">0</span> <span>kg collected</span></div>
+          <div class="of">2026 goal: 2,000 kg</div>
+        </div>
+        <div class="goal-track"><div class="goal-fill" data-width="62.5"></div></div>
+        <p class="goal-note">62.5% of this year's goal · 18 cleanups · 642 volunteer sign-ups</p>
+      </div>
+
+      <div class="collected-grid">
+        <div class="panel-card">
+          <h3>What we picked up (kg)</h3>
+          <div class="donut-row">
+            <div class="donut" id="donut">
+              <div class="donut-center"><b>1,250</b><small>kg total</small></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h3>Recent cleanups</h3>
+          <table class="recent">
+            <tr><th>Date</th><th>Beach</th><th>Volunteers</th><th>Trash</th></tr>
+            <tr><td>Nov 29</td><td>Fulong Beach</td><td>46</td><td class="kg">112 kg</td></tr>
+            <tr><td>Nov 15</td><td>Cijin Coast</td><td>58</td><td class="kg">140 kg</td></tr>
+            <tr><td>Nov 1</td><td>Qixingtan</td><td>31</td><td class="kg">76 kg</td></tr>
+            <tr><td>Oct 18</td><td>Baishawan</td><td>40</td><td class="kg">95 kg</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="note">* Sample data for demonstration. Real results will be added after each cleanup.</p>
     </div>
   </section>
 
