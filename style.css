@@ -311,7 +311,7 @@ footer small { display: block; margin-top: 6px; opacity: .8; }
 .stat-card:nth-child(3) { border-top-color: var(--mint); }
 .stat-card:nth-child(3) .stat-num { color: #068a69; }
 .card { border-bottom: 5px solid transparent; transition: transform .25s, border-color .25s; }
-.card:hover { border-bottom-color: var(--coral); }
+.card:hover { border-bottom-color: var(--ocean); }
 .page-header {
   background:
     radial-gradient(circle at 80% 20%, rgba(255, 201, 60, .3), transparent 35%),
@@ -583,3 +583,12 @@ footer .sdg { background: #0a97d9; }
 }
 
 .item[hidden] { display: none; }
+
+/* Home feature cards: one blue color for the buttons (no orange) */
+.cards .card .btn-outline {
+  background: var(--ocean); color: #fff; border-color: var(--ocean);
+  box-shadow: 0 5px 0 #005a8c;
+}
+.cards .card .btn-outline:hover {
+  background: #0089d1; border-color: #0089d1; box-shadow: 0 7px 0 #005a8c;
+}
