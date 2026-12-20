@@ -22,13 +22,66 @@
     </div>
   </nav>
 
-  <div class="container coming">
-    <div class="icon">🎮</div>
-    <h2>Trash Sorting Game | Coming Soon</h2>
-    <p>Trash falls from the top of the screen. Drop it into the right recycling bin to score points!<br>Coming in the final version.</p>
-    <br>
-    <a href="learn.html" class="btn btn-outline">Learn About Marine Debris First</a>
-  </div>
+  <header class="page-header">
+    <div class="container">
+      <h1>Trash Sorting Game</h1>
+      <p>Sort the falling trash before it hits the sand. How good an ocean guardian are you?</p>
+    </div>
+  </header>
+
+  <section class="bg-foam">
+    <div class="container">
+      <div class="game">
+        <div class="hud">
+          <div>Score <b id="score">0</b></div>
+          <div>Item <b id="count">0 / 20</b></div>
+          <div>Lives <b id="lives">❤️❤️❤️</b></div>
+          <div>Best <b id="best">0</b></div>
+        </div>
+
+        <div class="arena" id="arena">
+          <div class="item" id="item" hidden><span class="emoji"></span><span class="label"></span></div>
+          <div class="feedback" id="feedback"></div>
+
+          <div class="overlay" id="start-screen">
+            <h2>How to play</h2>
+            <p>Trash falls from the top. Put each piece in the right bin:<br>
+              <b>click a bin</b>, <b>drag the trash</b> onto a bin, or press <b>1</b>, <b>2</b> or <b>3</b>.</p>
+            <p>Right answer: <b>+10 points</b>. Wrong bin or trash that hits the sand: <b>lose a life</b>.</p>
+            <button class="btn" id="start-btn">Start Game</button>
+          </div>
+
+          <div class="overlay" id="end-screen" hidden>
+            <div class="level-icon" id="level-icon">🐚</div>
+            <h2 id="level-name">Beach Rookie</h2>
+            <p id="result-text"></p>
+            <button class="btn" id="again-btn">Play Again</button>
+          </div>
+        </div>
+
+        <div class="bins">
+          <button class="bin recycle" data-bin="recycle"><span class="bin-icon">♻️</span><b>Recycling</b><small>Press 1</small></button>
+          <button class="bin trash" data-bin="trash"><span class="bin-icon">🗑️</span><b>General trash</b><small>Press 2</small></button>
+          <button class="bin food" data-bin="food"><span class="bin-icon">🍂</span><b>Food waste</b><small>Press 3</small></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Sorting Cheat Sheet</h2>
+      <p class="section-sub">Not sure? Here's where common beach trash goes</p>
+      <div class="cards">
+        <div class="card"><div class="icon">♻️</div><h3>Recycling</h3><p>Plastic bottles, cans, glass bottles, paper, cardboard and drink cartons. Rinse them first.</p></div>
+        <div class="card"><div class="icon">🗑️</div><h3>General trash</h3><p>Cigarette butts, used tissues, face masks, balloons and old sponges. They can't be recycled.</p></div>
+        <div class="card"><div class="icon">🍂</div><h3>Food waste</h3><p>Fruit peels, leftover vegetables, bread and used tea leaves.</p></div>
+      </div>
+      <p class="note">* Sorting rules can differ between cities. Check your local rules.</p>
+    </div>
+  </section>
+
+
 
 
 
@@ -41,5 +94,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>

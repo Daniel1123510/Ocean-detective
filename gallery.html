@@ -22,13 +22,47 @@
     </div>
   </nav>
 
-  <div class="container coming">
-    <div class="icon">📸</div>
-    <h2>Gallery | Coming Soon</h2>
-    <p>Photos and results from every cleanup will be shown here. Click a photo to enlarge it.<br>Coming in the final version.</p>
-    <br>
-    <a href="events.html" class="btn btn-outline">See Cleanup Events</a>
+  <header class="page-header">
+    <div class="container">
+      <h1>Cleanup Gallery</h1>
+      <p>Moments and results from our beach cleanups</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="filters" id="gallery-filters">
+        <button class="filter-btn active" data-region="All">All</button>
+        <button class="filter-btn" data-region="North">North</button>
+        <button class="filter-btn" data-region="Central">Central</button>
+        <button class="filter-btn" data-region="South">South</button>
+        <button class="filter-btn" data-region="East">East</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="note">* Pictures are illustrations for now. They will be replaced with real cleanup photos.</p>
+    </div>
+  </section>
+
+  <section class="cta bg-sand">
+    <div class="container">
+      <h2>Want to be in the next photo?</h2>
+      <p>Join a cleanup and help us reach our 2,000 kg goal.</p>
+      <a href="events.html" class="btn">See Upcoming Cleanups</a>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Next photo">›</button>
   </div>
+
+
 
 
 
@@ -41,5 +75,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>
